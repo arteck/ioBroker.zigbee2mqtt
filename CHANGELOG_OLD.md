@@ -77,6 +77,10 @@
 ### 0.1.0 (2022-09-29)
 
 -   (o0shojo0o) first release
+## 3.2.7 (2026-09-19)
+* (arteck) fix available status direct after new device is paired
+* (arteck) fix internal mqtt handling
+
 ## 3.2.6 (2026-08-20)
 * (arteck) add wait time for internal mqtt server into settings
 
