@@ -29,6 +29,12 @@ check you VM Settings
 
 [Adapter Documentation](https://github.com/arteck/ioBroker.zigbee2mqtt/blob/main/docs/wiki.md)
 
+## Update timestamps
+
+Enable **Always update received states, even when unchanged** in the instance configuration to write every regular state contained in a received Zigbee2MQTT payload. This follows ioBroker's timestamp semantics: `ts` tracks updates and `lc` tracks value changes. The option is disabled by default to preserve existing behavior and reduce writes. It applies to all regular states, including additional fields, while action/event and impulse handling remain unchanged.
+
+Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts` does not guarantee a new physical measurement. Sensor reporting intervals and history settings are unaffected.
+
 ## Changelog
 ### **WORK IN PROGRESS**
 * (DutchmanNL) add pairing from ioBroker: the switch `info.permit_join` opens Zigbee2MQTT's permit join for 254 seconds (false closes it), `info.permit_join_timeout` counts the seconds left and `info.pairing_message` reports open/closed, joined devices and interview results. While Zigbee2MQTT is offline or unreachable the switch stays closed and a request is refused at once
