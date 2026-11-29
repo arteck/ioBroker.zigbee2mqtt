@@ -21,6 +21,7 @@ class FakeAdapter {
     constructor(options) {
         this.options = options;
         this.config = {};
+        this.namespace = 'zigbee2mqtt.0';
         this.log = { info: () => {}, warn: () => {}, error: () => {}, debug: () => {} };
         /** @type {Record<string, {val: any, ack: boolean}>} */
         this.states = {};
@@ -150,6 +151,23 @@ function loadSpyAdapter() {
 }
 
 describe('main.js → PermitJoinController (Weitergabe)', () => {
+    it('messageParse gibt /availability-Meldungen als available-Payload weiter', async () => {
+        const { adapter } = loadSpyAdapter();
+        const seen = [];
+        adapter.statesController.processDeviceMessage = async (msg) => {
+            seen.push(msg);
+        };
+
+        await adapter.messageParse({ topic: '0xAqara/availability', payload: { state: 'offline' } });
+        await adapter.messageParse({ topic: '0xAqara/availability', payload: { state: 'online' } });
+        await adapter.messageParse({ topic: '0xAqara', payload: { contact: true } });
+
+        assert.deepStrictEqual(seen[0], { payload: { available: false }, topic: '0xAqara' });
+        assert.deepStrictEqual(seen[1], { payload: { available: true }, topic: '0xAqara' });
+        // normale Gerätedaten werden unverändert weitergegeben
+        assert.deepStrictEqual(seen[2], { payload: { contact: true }, topic: '0xAqara' });
+    });
+
     it('messageParse gibt bridge/info, bridge/event und bridge/response/permit_join weiter', async () => {
         const { adapter, calls } = loadSpyAdapter();
         const info = { permit_join: true, permit_join_end: 1 };

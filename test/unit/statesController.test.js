@@ -227,6 +227,106 @@ describe('StatesController.setDeviceStateSafely (available/additional)', () => {
         assert.ok(adapter.setStateHistory.some((s) => s.id === '0xLS.available' && s.val === true));
     });
 
+    it('übernimmt offline aus der Availability-Meldung (Issue #713)', async () => {
+        const { ctrl, adapter, deviceCache, createCache } = makeController();
+        deviceCache.push({
+            id: '0xAqara',
+            ieee_address: '0xAqara',
+            states: [
+                { id: 'contact', prop: 'contact', type: 'boolean' },
+                { id: 'available', prop: 'available', type: 'boolean' },
+            ],
+        });
+        createCache['0xAqara'] = { contact: { created: true }, available: { created: true } };
+
+        // main.js baut "<device>/availability" zu { available: <bool> } um
+        await ctrl.processDeviceMessage({ topic: '0xAqara', payload: { available: false } });
+
+        const availableWrites = adapter.setStateHistory.filter((s) => s.id === '0xAqara.available');
+        assert.deepStrictEqual(availableWrites.map((s) => s.val), [false]);
+    });
+
+    it('gecachte Gerätedaten setzen available nicht mehr auf true (Issue #713)', async () => {
+        const { ctrl, adapter, deviceCache, createCache } = makeController();
+        deviceCache.push({
+            id: '0xAqara',
+            ieee_address: '0xAqara',
+            states: [
+                { id: 'contact', prop: 'contact', type: 'boolean' },
+                { id: 'last_seen', prop: 'last_seen', type: 'string' },
+                { id: 'available', prop: 'available', type: 'boolean' },
+            ],
+        });
+        createCache['0xAqara'] = {
+            contact: { created: true },
+            last_seen: { created: true },
+            available: { created: true },
+        };
+
+        await ctrl.processDeviceMessage({ topic: '0xAqara', payload: { available: false } });
+        // kurz darauf trifft das gecachte Gerätepaket ein (last_seen fast vier Tage alt)
+        await ctrl.processDeviceMessage({
+            topic: '0xAqara',
+            payload: { contact: true, last_seen: '2026-11-20T12:55:59.337Z' },
+        });
+
+        const availableWrites = adapter.setStateHistory.filter((s) => s.id === '0xAqara.available');
+        assert.deepStrictEqual(
+            availableWrites.map((s) => s.val),
+            [false],
+            `available wurde nach dem offline erneut gesetzt: ${JSON.stringify(availableWrites)}`
+        );
+        // Nutzdaten werden weiterhin geschrieben
+        assert.ok(adapter.setStateHistory.some((s) => s.id === '0xAqara.contact' && s.val === true));
+    });
+
+    it('Nutzdaten allein setzen available nicht (available kommt nur von Z2M)', async () => {
+        const { ctrl, adapter, deviceCache, createCache } = makeController();
+        deviceCache.push({
+            id: '0xData',
+            ieee_address: '0xData',
+            states: [
+                { id: 'brightness', prop: 'brightness', type: 'number' },
+                { id: 'available', prop: 'available', type: 'boolean' },
+            ],
+        });
+        createCache['0xData'] = { brightness: { created: true }, available: { created: true } };
+
+        await ctrl.processDeviceMessage({ topic: '0xData', payload: { brightness: 42 } });
+
+        assert.ok(
+            !adapter.setStateHistory.some((s) => s.id === '0xData.available'),
+            'ohne Availability-Meldung darf available nicht geschrieben werden'
+        );
+        assert.ok(adapter.setStateHistory.some((s) => s.id === '0xData.brightness' && s.val === 42));
+    });
+
+    it('übernimmt online aus der Availability-Meldung', async () => {
+        const { ctrl, adapter, deviceCache, createCache } = makeController();
+        deviceCache.push({
+            id: '0xOnline',
+            ieee_address: '0xOnline',
+            states: [{ id: 'available', prop: 'available', type: 'boolean' }],
+        });
+        createCache['0xOnline'] = { available: { created: true } };
+
+        await ctrl.processDeviceMessage({ topic: '0xOnline', payload: { available: false } });
+        await ctrl.processDeviceMessage({ topic: '0xOnline', payload: { available: true } });
+
+        const availableWrites = adapter.setStateHistory.filter((s) => s.id === '0xOnline.available');
+        assert.deepStrictEqual(availableWrites.map((s) => s.val), [false, true]);
+    });
+
+    it('Verbindungsverlust setzt available auf false', async () => {
+        const { ctrl, adapter } = makeController({
+            getStatesAsync: async () => ({ 'zigbee2mqtt.0.0xReset.available': { val: true } }),
+        });
+
+        await ctrl.setAllAvailableToFalse();
+
+        assert.ok(adapter.setStateHistory.some((s) => s.id === 'zigbee2mqtt.0.0xReset.available' && s.val === false));
+    });
+
     it('legt additional-Objekt für unbekannte Payload-Keys nur einmal an', async () => {
         const { ctrl, adapter, deviceCache, createCache } = makeController();
         deviceCache.push({
@@ -432,6 +532,81 @@ describe('StatesController.setAllAvailableToFalse', () => {
         const adapter = makeAdapterMock({ getStatesAsync: async () => null });
         const ctrl = new StatesController(adapter, [], [], { debugDevices: '' }, {});
         await assert.doesNotReject(() => ctrl.setAllAvailableToFalse());
+    });
+});
+
+// ─── subscribeWritableStates ─────────────────────────────────────────────────
+describe('StatesController.subscribeWritableStates', () => {
+    /**
+     * Baut einen Adapter-Mock, der die Reihenfolge der Subscription-Aufrufe aufzeichnet.
+     *
+     * @param {string[]} [order] Optional: vorhandenes Aufzeichnungs-Array
+     * @returns {object} Adapter-Mock mit `subscriptionOrder`
+     */
+    function makeSubscriptionAdapter(order = []) {
+        return makeAdapterMock({
+            subscriptionOrder: order,
+            unsubscribeStatesAsync: async (pattern) => {
+                order.push(`unsubscribe:${pattern}`);
+            },
+            subscribeStatesAsync: async (pattern) => {
+                order.push(`subscribe:${pattern}`);
+            },
+        });
+    }
+
+    it('subscribed genau ein Wildcard-Pattern statt jedes schreibbaren States einzeln', async () => {
+        const order = [];
+        const adapter = makeSubscriptionAdapter(order);
+        const deviceCache = [
+            {
+                ieee_address: '0x0001',
+                states: [
+                    { id: 'state', write: true },
+                    { id: 'brightness', write: true },
+                    { id: 'linkquality', write: false },
+                ],
+            },
+            { ieee_address: '0x0002', states: [{ id: 'state', write: true }] },
+        ];
+        const ctrl = new StatesController(adapter, deviceCache, [], { debugDevices: '' }, {});
+
+        await ctrl.subscribeWritableStates();
+
+        // Issue #706: nur EIN Pattern (Wildcard), keine Einzel-Subscriptions
+        assert.deepStrictEqual(order, ['unsubscribe:*', 'subscribe:*']);
+    });
+
+    it('wartet das Unsubscribe ab, bevor neu subscribed wird', async () => {
+        const order = [];
+        let unsubscribeDone = false;
+        const adapter = makeAdapterMock({
+            unsubscribeStatesAsync: async () => {
+                await new Promise((resolve) => setImmediate(resolve));
+                unsubscribeDone = true;
+                order.push('unsubscribe');
+            },
+            subscribeStatesAsync: async () => {
+                order.push(`subscribe:unsubscribeDone=${unsubscribeDone}`);
+            },
+        });
+        const ctrl = new StatesController(adapter, [], [], { debugDevices: '' }, {});
+
+        await ctrl.subscribeWritableStates();
+
+        // Ohne await würde hier subscribe:unsubscribeDone=false stehen
+        assert.deepStrictEqual(order, ['unsubscribe', 'subscribe:unsubscribeDone=true']);
+    });
+
+    it('subscribed info-States nicht mehr separat (vom Wildcard abgedeckt)', async () => {
+        const order = [];
+        const adapter = makeSubscriptionAdapter(order);
+        const ctrl = new StatesController(adapter, [], [], { debugDevices: '' }, {});
+
+        await ctrl.subscribeWritableStates();
+
+        assert.strictEqual(order.length, 2, `unerwartete Zusatz-Subscriptions: ${order.join(', ')}`);
+        assert.ok(!order.some((entry) => entry.includes('info.')), `info-Subscription gefunden: ${order.join(', ')}`);
     });
 });
 

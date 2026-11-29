@@ -961,6 +961,22 @@ class Zigbee2mqtt extends core.Adapter {
     }
 
     /**
+     * Prüft exakt, ob die State-ID ein info-State dieses Adapters ist.
+     *
+     * Bewusst kein loses `endsWith('info.<name>')`: seit der Wildcard-Subscription
+     * (siehe StatesController.subscribeWritableStates) erreichen uns alle
+     * State-Changes des eigenen Namespace – ein Geräte-State, der zufällig auf
+     * "info.<name>" endet, darf nicht als Adapter-Kommando gelten.
+     *
+     * @param {string} id   Vollständige State-ID
+     * @param {string} name Name des info-States, z.B. "logfilter"
+     * @returns {boolean} true wenn die ID exakt auf diesen info-State zeigt
+     */
+    isOwnInfoState(id, name) {
+        return id === `${this.namespace}.info.${name}`;
+    }
+
+    /**
      * Reagiert auf Änderungen von ioBroker-States.
      * Wandelt den State-Change in eine Zigbee2MQTT-Nachricht um und sendet sie.
      *
@@ -969,12 +985,12 @@ class Zigbee2mqtt extends core.Adapter {
      */
     async onStateChange(id, state) {
         if (state && state.ack === false) {
-            if (id.endsWith('info.debugmessages')) {
+            if (this.isOwnInfoState(id, 'debugmessages')) {
                 this.logCustomizations.debugDevices = state.val != null ? String(state.val) : '';
                 await this.setState(id, state.val, true).catch(e => this.log.error(`[stateChange] Fehler beim Setzen von ${id}: ${e.message}`));
                 return;
             }
-            if (id.endsWith('info.logfilter')) {
+            if (this.isOwnInfoState(id, 'logfilter')) {
                 this.logCustomizations.logfilter = state.val != null
                     ? String(state.val).split(';').filter((x) => x)
                     : [];

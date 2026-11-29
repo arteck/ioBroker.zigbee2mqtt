@@ -9,6 +9,7 @@ function makeAdapterMock() {
     return {
         logs,
         setStates,
+        namespace: 'zigbee2mqtt.0',
         log: {
             info:  (m) => logs.info.push(m),
             warn:  (m) => logs.warn.push(m),
@@ -66,6 +67,58 @@ describe('Z2mController.createZ2MMessage', () => {
             { val: true, ack: false }
         );
         assert.strictEqual(result, undefined);
+    });
+
+    it('ignoriert Writes auf read-only States (Issue #706, Wildcard-Subscription)', async () => {
+        const device = {
+            id: 'TestDevice',
+            ieee_address: '0x0010',
+            optionsValues: {},
+            states: [
+                { id: 'last_seen', write: false, read: true, type: 'string' },
+                { id: 'state', write: true, read: true, type: 'boolean' },
+            ],
+        };
+        const { ctrl, adapter } = makeController([device]);
+
+        const readOnly = await ctrl.createZ2MMessage(
+            'zigbee2mqtt.0.0x0010.last_seen',
+            { val: '2024-01-01T00:00:00Z', ack: false }
+        );
+        assert.strictEqual(readOnly, undefined, 'read-only State darf nicht an Z2M gehen');
+        assert.ok(
+            adapter.logs.debug.some((m) => m.includes('last_seen') && m.includes('not writable')),
+            'erwartete Debug-Meldung fehlt'
+        );
+
+        // schreibbarer State derselben Struktur funktioniert weiterhin
+        const writable = await ctrl.createZ2MMessage(
+            'zigbee2mqtt.0.0x0010.state',
+            { val: true, ack: false }
+        );
+        assert.ok(writable);
+        assert.strictEqual(writable.topic, 'TestDevice/set');
+    });
+
+    it('behandelt nur den exakten info-State, nicht jeden State mit gleichem Suffix', async () => {
+        const device = {
+            id: 'TestDevice',
+            ieee_address: '0x0011',
+            optionsValues: {},
+            // Geräte-State, der zufällig auf "info.permit_join" endet
+            states: [{ id: 'info', write: true, read: true, type: 'string' }],
+        };
+        const { ctrl } = makeController([device]);
+
+        const result = await ctrl.createZ2MMessage(
+            'zigbee2mqtt.0.0x0011.info.permit_join',
+            { val: true, ack: false }
+        );
+        assert.notStrictEqual(
+            result && result.topic,
+            'bridge/request/permit_join',
+            'Suffix-Match darf kein permit_join auslösen'
+        );
     });
 
     it('erstellt einfache Nachricht für State ohne setter', async () => {
