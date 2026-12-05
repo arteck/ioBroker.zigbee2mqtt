@@ -190,19 +190,9 @@ class Zigbee2mqtt extends core.Adapter {
 
             this.mqttClient.on('reconnect', () => {
                 this.mqttReconnectAttempts++;
-                if (this.mqttReconnectAttempts > 20) {
-                    this.log.error(
-                        `MQTT client gave up after ${this.mqttReconnectAttempts} reconnect attempts (10 seconds). ` +
-                        `Please check whether Zigbee2MQTT is running and the MQTT connection settings are correct.`
-                    );
-                    if (this.mqttClient) {
-                        this.mqttClient.end(true);
-                    }
-                    return;
+                if (this.mqttReconnectAttempts === 1 || this.mqttReconnectAttempts % 20 === 0) {
+                    this.log.info(`MQTT client reconnecting to Zigbee2MQTT... (attempt ${this.mqttReconnectAttempts})`);
                 }
-                this.log.info(
-                    `MQTT client reconnecting to Zigbee2MQTT... (attempt ${this.mqttReconnectAttempts}/20)`
-                );
             });
 
             this.mqttClient.on('offline', async () => {
@@ -893,7 +883,7 @@ class Zigbee2mqtt extends core.Adapter {
                 this.deviceReloadTimer = null;
             }
             if (['exmqtt', 'intmqtt'].includes(this.config.connectionType)) {
-                if (this.mqttClient && this.mqttClient.connected) {
+                if (this.mqttClient) {
                     try {
                         this.mqttClient.removeAllListeners();
                         this.mqttClient.end(true);

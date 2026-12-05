@@ -39,6 +39,10 @@ Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts`
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
 
+### 3.2.13 (2026-12-05)
+* (arteck)  fix [#717](https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)
+
+
 ### 3.2.12 (2026-11-29)
 * (arteck) the `available` state now reflects the availability reported by Zigbee2MQTT only; cached device data replayed on WebSocket connect no longer flips an explicitly offline device back to true (#713)
 * (arteck) subscribe to state changes with one wildcard pattern instead of one subscription per writable state, which reduces the Redis pattern count and the load on the states DB (#706)
@@ -54,9 +58,6 @@ Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts`
 
 ### 3.2.9 (2026-09-19)
 * (arteck) url fix
-
-### 3.2.8 (2026-09-19)
-* (arteck) fix also for dummy mqtt if ws selected
 
 ## License
 
