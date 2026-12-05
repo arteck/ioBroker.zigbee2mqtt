@@ -36,6 +36,9 @@ Enable **Always update received states, even when unchanged** in the instance co
 Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts` does not guarantee a new physical measurement. Sensor reporting intervals and history settings are unaffected.
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (arteck)  fix [#717](https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717) 
+
 ### 3.2.12 (2026-11-29)
 * (arteck) the `available` state now reflects the availability reported by Zigbee2MQTT only; cached device data replayed on WebSocket connect no longer flips an explicitly offline device back to true (#713)
 * (arteck) subscribe to state changes with one wildcard pattern instead of one subscription per writable state, which reduces the Redis pattern count and the load on the states DB (#706)

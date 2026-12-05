@@ -254,9 +254,12 @@ function makeFakeMqttClient() {
     /** @type {any} */
     const client = new EventEmitter();
     client.connected = false;
+    client.endCalls = 0;
     client.subscribe = () => {};
     client.publish = (_topic, _payload, cb) => cb && cb();
-    client.end = () => {};
+    client.end = () => {
+        client.endCalls++;
+    };
     return client;
 }
 
@@ -312,6 +315,23 @@ describe('main.js Haken schließen das Anlernen (echter Controller)', () => {
         await settle();
         assert.deepStrictEqual(adapter.states['info.permit_join'], { val: false, ack: true });
         assert.strictEqual(messages(adapter).at(-1), 'Pairing closed: connection to Zigbee2MQTT lost');
+    });
+
+    it('MQTT reconnects indefinitely instead of ending the client after 20 attempts', async () => {
+        const { adapter, client } = await startRealAdapter(MQTT_CONFIG);
+        for (let i = 0; i < 50; i++) {
+            client.emit('reconnect');
+        }
+        assert.strictEqual(adapter.mqttReconnectAttempts, 50);
+        assert.strictEqual(client.endCalls, 0);
+        client.emit('connect');
+        assert.strictEqual(adapter.mqttReconnectAttempts, 0);
+    });
+
+    it('onUnload ends a disconnected MQTT client and stops its reconnect loop', async () => {
+        const { adapter, client } = await startRealAdapter(MQTT_CONFIG);
+        await new Promise((resolve) => adapter.onUnload(resolve));
+        assert.strictEqual(client.endCalls, 1);
     });
 
     it('WebSocket close schließt das Anlernen', async () => {
