@@ -186,6 +186,7 @@
     "readme": "https://github.com/arteck/ioBroker.zigbee2mqtt/blob/main/README.md",
     "loglevel": "info",
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "hardware",
     "compact": true,
     "supportedMessages": {
