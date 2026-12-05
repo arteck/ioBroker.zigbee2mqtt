@@ -77,6 +77,9 @@
 ### 0.1.0 (2022-09-29)
 
 -   (o0shojo0o) first release
+## 3.2.9 (2026-09-19)
+* (arteck) url fix
+
 ## 3.2.8 (2026-09-19)
 * (arteck) fix also for dummy mqtt if ws selected
 

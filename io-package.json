@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "zigbee2mqtt",
-    "version": "3.2.13",
+    "version": "3.2.14",
     "news": {
+      "3.2.14": {
+        "en": "The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice",
+        "de": "Der interne MQTT-Server wird an js-controller 8 gemeldet, der warnt, wenn er zweimal benutzt wird",
+        "ru": "Порт внутреннего сервера MQTT передается в js-controller 8, который предупреждает, если порт используется дважды",
+        "pt": "A porta do servidor MQTT interno é reportada ao js-controller 8, que avisa quando usada duas vezes",
+        "nl": "De poort van de interne MQTT-server wordt gerapporteerd aan js-controller 8, die waarschuwt wanneer een poort twee keer wordt gebruikt",
+        "fr": "Le port du serveur MQTT interne est signalé à js-controller 8, qui avertit en cas de double utilisation",
+        "it": "La porta del server MQTT interno è segnalata a js-controller 8, che avvisa se una porta è usata due volte",
+        "es": "El puerto del servidor MQTT interno se envía al js-controller 8, que avisa cuando un puerto se usa dos veces",
+        "pl": "Port wewnętrznego serwera MQTT jest zgłaszany do js-controller 8, który ostrzega, gdy port jest używany dwukrotnie",
+        "uk": "Порт внутрішнього сервера MQTT повідомляється на js-controller 8, який попереджає, коли порт використовується двічі",
+        "zh-cn": "内部 MQTT 服务器的端口报告给 js-controller 8，当一个端口被两次使用时，它会发出警告"
+      },
       "3.2.13": {
         "en": "fix [#717](https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
         "de": "fix [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
@@ -80,19 +93,6 @@
         "pl": "napraw również fpor dummy mqtt, jeśli wybrano ws",
         "uk": "Виправте також фпор фіктивний mqtt, якщо вибрано WS",
         "zh-cn": "如果我们选择了，还修复了虚拟 mqtt 的问题"
-      },
-      "3.2.7": {
-        "en": "fix available status direct after new device is paired\nfix internal mqtt handling",
-        "de": "Verfügbarkeit direkt nach Kopplung korrigieren\nFix internes MQTT-Handling",
-        "ru": "исправить доступный статус сразу после сопряжения нового устройства\nисправить внутреннюю обработку mqtt",
-        "pt": "corrige o status disponível logo após o emparelhamento\nfixe o uso interno de matt",
-        "nl": "de beschikbare status herstellen direct nadat een nieuw apparaat is gekoppeld\ninterne mqtt-afhandeling repareren",
-        "fr": "corriger le statut disponible dès le jumelage d'un nouvel appareil\ngestion interne des tapis",
-        "it": "aggiusta subito dopo l'abbinamento del nuovo dispositivo\nfix gestione interna mqtt",
-        "es": "arreglar el estado disponible justo después de emparejar el nuevo\narreglar el manejo interno de MQTT",
-        "pl": "napraw dostępny status bezpośrednio po sparowaniu nowego urządzenia\nnaprawić wewnętrzną obsługę mqtt",
-        "uk": "виправлення доступного стану безпосередньо після створення пари нового пристрою\nвиправлено внутрішню обробку mqtt",
-        "zh-cn": "新设备配对后直接修复可用状态\n修复内部 mqtt 处理"
       }
     },
     "messages": [

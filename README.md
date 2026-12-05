@@ -36,12 +36,11 @@ Enable **Always update received states, even when unchanged** in the instance co
 Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts` does not guarantee a new physical measurement. Sensor reporting intervals and history settings are unaffected.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.2.14 (2026-12-05)
 * (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
 
 ### 3.2.13 (2026-12-05)
 * (arteck)  fix [#717](https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)
-
 
 ### 3.2.12 (2026-11-29)
 * (arteck) the `available` state now reflects the availability reported by Zigbee2MQTT only; cached device data replayed on WebSocket connect no longer flips an explicitly offline device back to true (#713)
@@ -55,9 +54,6 @@ Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts`
 * (arteck) Dependencies have been updated
 * (arteck) fix high CPU load: skip reprocessing of unchanged bridge/devices and bridge/groups payloads (e.g. caused by a device in a rejoin/announce loop)
 * (arteck) fix restart loop
-
-### 3.2.9 (2026-09-19)
-* (arteck) url fix
 
 ## License
 
