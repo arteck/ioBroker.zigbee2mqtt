@@ -15,6 +15,7 @@ const StatesController = require('./lib/statesController').StatesController;
 const WebsocketController = require('./lib/websocketController').WebsocketController;
 const MqttServerController = require('./lib/mqttServerController').MqttServerController;
 const PermitJoinController = require('./lib/permitJoinController').PermitJoinController;
+const healthFindings = require('./lib/health').healthFindings;
 
 class Zigbee2mqtt extends core.Adapter {
     /**
@@ -61,6 +62,8 @@ class Zigbee2mqtt extends core.Adapter {
         // Payloads werden daher übersprungen.
         this.lastDevicesJson = null;
         this.lastGroupsJson = null;
+        // Letzter bridge/info-Payload, für den Systemzustand von admin (getHealth)
+        this.bridgeInfo = null;
 
         this.on('ready', () => {
             this.onReady().catch((e) => this.log.error(`onReady error: ${e}`));
@@ -572,6 +575,9 @@ class Zigbee2mqtt extends core.Adapter {
                     break;
                 }
                 case 'bridge/info':
+                    if (messageObj.payload) {
+                        this.bridgeInfo = messageObj.payload;
+                    }
                     if (this.permitJoinController) {
                         await this.permitJoinController.onBridgeInfo(messageObj.payload);
                     }
@@ -755,6 +761,23 @@ class Zigbee2mqtt extends core.Adapter {
      */
     async onMessage(obj) {
         if (!obj || !obj.command) {
+            return;
+        }
+
+        if (obj.command === 'getHealth') {
+            // Systemzustand von admin: nur aus dem, was der Adapter schon weiß - ohne Anfrage an Zigbee2MQTT
+            if (obj.callback) {
+                const permitJoin = this.permitJoinController;
+                const findings = healthFindings({
+                    namespace: this.namespace,
+                    bridgeInfo: this.bridgeInfo,
+                    // Zigbee2MQTT 1.x mit permit_join: true meldet kein Ende
+                    permitJoinEndless: !!permitJoin && permitJoin.open === true && !permitJoin.endTime,
+                    missingRouters: this.deviceController ? this.deviceController.missingRouters : [],
+                    devices: this.deviceCache,
+                });
+                this.sendTo(obj.from, obj.command, findings, obj.callback);
+            }
             return;
         }
 
