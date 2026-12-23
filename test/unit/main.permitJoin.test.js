@@ -67,6 +67,12 @@ class FakeAdapter {
     clearTimeout(handle) {
         clearTimeout(handle);
     }
+    setInterval(fn, ms) {
+        return setInterval(fn, ms);
+    }
+    clearInterval(handle) {
+        clearInterval(handle);
+    }
 }
 
 /** @type {Record<string, any>} */

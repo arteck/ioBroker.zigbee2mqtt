@@ -64,6 +64,6 @@
     "Info": "Info",
     "Warning": "Waarschuwing",
     "Error": "Fout",
-    "Always update received states, even when unchanged": "Always update received states, even when unchanged",
-    "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load."
+    "Always update received states, even when unchanged": "Ontvangen toestanden altijd vernieuwen, ook wanneer ze niet veranderen",
+    "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Vernieuwt het tijdstempel (ts) voor alle ontvangen normale toestanden. Het wijzigingstijdstempel (lc) en de verwerking van acties/gebeurtenissen blijven ongewijzigd. Verhoogt de ioBroker-belasting."
 }

@@ -32,6 +32,8 @@ function makeAdapterMock() {
             writes.push({ id, val, ack });
             states[id] = { val, ack };
         },
+        setInterval: (fn, ms) => setInterval(fn, ms),
+        clearInterval: (handle) => clearInterval(handle),
     };
 }
 

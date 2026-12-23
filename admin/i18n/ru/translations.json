@@ -64,6 +64,6 @@
     "Info": "Информация",
     "Warning": "Предупреждение",
     "Error": "Ошибка",
-    "Always update received states, even when unchanged": "Always update received states, even when unchanged",
-    "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load."
+    "Always update received states, even when unchanged": "Всегда обновлять полученные состояния, даже если они не изменились",
+    "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Обновляет время получения (ts) для всех полученных обычных состояний. Время изменения (lc) и обработка действий/событий остаются без изменений. Повышает нагрузку на ioBroker."
 }

@@ -298,7 +298,7 @@ class Zigbee2mqtt extends core.Adapter {
         if (this.deviceReloadTimer) {
             clearTimeout(this.deviceReloadTimer);
         }
-        this.deviceReloadTimer = setTimeout(() => {
+        this.deviceReloadTimer = this.setTimeout(() => {
             this.deviceReloadTimer = null;
             this.tryFallbackDeviceReload({ reason, force }).catch((e) => this.log.error(`tryFallbackDeviceReload error: ${e}`));
         }, delayMs);
@@ -494,7 +494,7 @@ class Zigbee2mqtt extends core.Adapter {
                     return;
                 }
 
-                timeoutHandle = setTimeout(() => finish('timeout waiting for bridge/devices'), FALLBACK_TIMEOUT_MS);
+                timeoutHandle = this.setTimeout(() => finish('timeout waiting for bridge/devices'), FALLBACK_TIMEOUT_MS);
 
                 fallbackWs.on('message', (data) => {
                     let msg;

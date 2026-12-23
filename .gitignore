@@ -21,3 +21,5 @@ admin/i18n/*/flat.txt
 .commitinfo
 data/
 scripts/
+!.devcontainer/scripts/
+!.devcontainer/scripts/**

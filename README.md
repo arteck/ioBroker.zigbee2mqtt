@@ -36,8 +36,9 @@ Enable **Always update received states, even when unchanged** in the instance co
 Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts` does not guarantee a new physical measurement. Sensor reporting intervals and history settings are unaffected.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.2.15 (2026-12-23)
 * (@GermanBluefox) Reports to the system health of admin 8.4: incompatible Zigbee2MQTT settings, pending restart, endless pairing, routers missing from the coordinator, unsupported devices and unfinished interviews
+* (arteck) Dependencies have been updated
 
 ### 3.2.14 (2026-12-05)
 * (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
@@ -53,10 +54,7 @@ Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts`
 ### 3.2.11 (2026-11-07)
 * (DutchmanNL) fix devices staying unknown and commands being dropped after a WebSocket reconnect (e.g. heartbeat timeout): the bridge/devices and bridge/groups hash is now reset together with the caches
 
-### 3.2.10 (2026-10-24)
-* (arteck) Dependencies have been updated
-* (arteck) fix high CPU load: skip reprocessing of unchanged bridge/devices and bridge/groups payloads (e.g. caused by a device in a rejoin/announce loop)
-* (arteck) fix restart loop
+Older changelog entries are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 ## License
 

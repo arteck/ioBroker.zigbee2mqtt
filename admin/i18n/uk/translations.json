@@ -64,6 +64,6 @@
     "Info": "Інформація",
     "Warning": "Попередження",
     "Error": "Помилка",
-    "Always update received states, even when unchanged": "Always update received states, even when unchanged",
-    "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load."
+    "Always update received states, even when unchanged": "Завжди оновлювати отримані стані, навіть якщо вони не змінилися",
+    "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Оновлює час отримання (ts) для всіх отриманих звичайних станів. Час зміни (lc) і обробка дій/подій залишаються без змін. Збільшує навантаження на ioBroker."
 }

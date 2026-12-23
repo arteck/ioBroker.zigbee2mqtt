@@ -65,5 +65,8 @@
 	"Warning": "Warning",
 	"Error": "Error",
 	"Always update received states, even when unchanged": "Always update received states, even when unchanged",
-	"Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load."
+	"Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.",
+	"Default: 0 3 * * * (At 03:00 every day)": "Default: 0 3 * * * (At 03:00 every day)",
+	"zigbee2mqtt wait in ms for internal mqtt server": "zigbee2mqtt wait in ms for internal mqtt server",
+	"WebUi wait for internal mqtt server": "WebUi wait for internal mqtt server"
 }

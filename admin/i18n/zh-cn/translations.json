@@ -64,6 +64,6 @@
   "Info": "信息",
   "Warning": "警告",
   "Error": "错误",
-  "Always update received states, even when unchanged": "Always update received states, even when unchanged",
-  "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load."
+  "Always update received states, even when unchanged": "即使值未变化也始终更新收到的状态",
+  "Refreshes the update timestamp (ts) for all received regular states. The change timestamp (lc) and action/event handling remain unchanged. Increases ioBroker load.": "刷新所有收到的常规状态的更新时间戳 (ts)。更改时间戳 (lc) 和操作/事件处理保持不变。会增加 ioBroker 负载。"
 }

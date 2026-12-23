@@ -77,6 +77,11 @@
 ### 0.1.0 (2022-09-29)
 
 -   (o0shojo0o) first release
+## 3.2.10 (2026-10-24)
+* (arteck) Dependencies have been updated
+* (arteck) fix high CPU load: skip reprocessing of unchanged bridge/devices and bridge/groups payloads (e.g. caused by a device in a rejoin/announce loop)
+* (arteck) fix restart loop
+
 ## 3.2.9 (2026-09-19)
 * (arteck) url fix
 

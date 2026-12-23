@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "zigbee2mqtt",
-    "version": "3.2.14",
+    "version": "3.2.15",
     "news": {
+      "3.2.15": {
+        "en": "Reports to the system health of admin 8.4: incompatible Zigbee2MQTT settings, pending restart, endless pairing, routers missing from the coordinator, unsupported devices and unfinished interviews\nDependencies have been updated",
+        "de": "Meldet den Systemzustand von Admin 8.4: inkompatible Zigbee2MQTT-Einstellungen, Neustart, endloses Pairing, Router fehlen im Coordinator, Geräte nicht unterstützt und Interviews\nAbhängigkeiten wurden aktualisiert",
+        "ru": "Отчеты о состоянии системы admin 8.4: несовместимые настройки Zigbee2MQTT, ожидание перезапуска, бесконечное сопряжение, отсутствие маршрутизаторов у координатора, неподдерживаемые устройства и незавершенные интервью\nЗависимости обновлены",
+        "pt": "Relata a saúde do sistema admin 8.4: configurações incompatíveis do ZigBee2MQTT, reinicialização pendente, emparelhamento sem fim, roteadores sem suporte e entrevistas inacabadas\nAs dependências foram atualizadas",
+        "nl": "Rapporten over de systeemstatus van admin 8.4: incompatibele ZigBee2MQTT-instellingen, in afwachting van herstart, eindeloos koppelen, routers ontbreken bij de coördinator, niet-ondersteunde apparaten en onvoltooide interviews\nAfhankelijkheden zijn bijgewerkt",
+        "fr": "Rapports sur l'état du système d'Admin 8.4 : paramètres Zigbee2MQTT incompatibles, redémarrage en attente, couplage infini, routeurs absents du coordinateur, appareils non compatibles et entretiens inachevés\nLes dépendances ont été mises à jour",
+        "it": "Segnala lo stato del sistema di admin 8.4: impostazioni ZigBee2mqtt incompatibili, riavvio in sospeso, abbinamento infinito, router assenti, dispositivi non supportati e interviste incomplete\nLe dipendenze sono aggiornate",
+        "es": "Informes al estado del sistema de admin 8.4: configuración incompatible de Zigbee2MQTT, pendiente de reinicio, emparejamiento sin fin, falta de enrutadores en el coordinador, dispositivos no compatibles y entrevistas sin terminar\nSe han actualizado las dependencias",
+        "pl": "Raporty do stanu systemu administratora 8.4: niekompatybilne ustawienia ZigBee2MQTT, oczekujące ponowne uruchomienie, niekończące się parowanie, brakujące routery u koordynatora, nieobsługiwane urządzenia i niedokończone wywiady\nZależności zostały zaktualizowane",
+        "uk": "Звіти про стан системи адміністратора 8.4: несумісні налаштування ZigBee2MQTT, очікуваний перезапуск, нескінченне сполучення, маршрутизатори, відсутні у координатора, непідтримувані пристрої та незавершені інтерв'ю\nЗалежності оновлено",
+        "zh-cn": "向管理员 8.4 的系统运行状况报告：Zigbee2mqtt 设置不兼容、等待重启、无休止的配对、协调器缺少路由器、不支持的设备以及未完成的访谈\n依赖关系已更新"
+      },
       "3.2.14": {
         "en": "The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice",
         "de": "Der interne MQTT-Server wird an js-controller 8 gemeldet, der warnt, wenn er zweimal benutzt wird",
@@ -15,19 +28,6 @@
         "pl": "Port wewnętrznego serwera MQTT jest zgłaszany do js-controller 8, który ostrzega, gdy port jest używany dwukrotnie",
         "uk": "Порт внутрішнього сервера MQTT повідомляється на js-controller 8, який попереджає, коли порт використовується двічі",
         "zh-cn": "内部 MQTT 服务器的端口报告给 js-controller 8，当一个端口被两次使用时，它会发出警告"
-      },
-      "3.2.13": {
-        "en": "fix [#717](https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "de": "fix [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "ru": "исправить [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "pt": "fix [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "nl": "repareren [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "fr": "fix [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "it": "[#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "es": "fix [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "pl": "naprawić [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "uk": "виправлення [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)",
-        "zh-cn": "修复 [#717] (https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)"
       },
       "3.2.12": {
         "en": "the `available` state now reflects the availability reported by Zigbee2MQTT only; cached device data replayed on WebSocket connect no longer flips an explicitly offline device back to true (#713)\nsubscribe to state changes with one wildcard pattern instead of one subscription per writable state, which reduces the Redis pattern count and the load on the states DB (#706)\nadd pairing from ioBroker: the switch `info.permit_join` opens Zigbee2MQTT's permit join for 254 seconds (false closes it), `info.permit_join_timeout` counts the seconds left and `info.pairing_message` reports open/closed, joined devices and interview results. While Zigbee2MQTT is offline or unreachable the switch stays closed and a request is refused at once",
@@ -72,11 +72,11 @@
         "en": "url fix",
         "de": "URL-Fix",
         "ru": "исправление URL-адреса",
-        "pt": "url fix",
+        "pt": "correção de URL",
         "nl": "URL-correctie",
-        "fr": "url fix",
-        "it": "url fix",
-        "es": "url fix",
+        "fr": "correction d'URL",
+        "it": "correzione URL",
+        "es": "corrección de URL",
         "pl": "poprawka adresu URL",
         "uk": "виправлення URL-адреси",
         "zh-cn": "网址修复"
@@ -335,7 +335,7 @@
         "name": "It checks whether routers are missing from the coordinator's memory.",
         "role": "button",
         "write": true,
-        "read": true,
+        "read": false,
         "type": "boolean",
         "def": true
       },
