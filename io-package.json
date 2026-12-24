@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "zigbee2mqtt",
-    "version": "3.2.15",
+    "version": "4.0.0",
     "news": {
+      "4.0.0": {
+        "en": "add full type detector functions",
+        "de": "Volltextmelder hinzufügen",
+        "ru": "добавить полнотипные функции детектора",
+        "pt": "adicionar detector completo",
+        "nl": "volledige detectorfuncties toevoegen",
+        "fr": "ajouter des détecteurs complets",
+        "it": "aggiungere sensori completi",
+        "es": "añadir todas las funciones de detector",
+        "pl": "dodaj funkcje detektora pełnego typu",
+        "uk": "додати функції детектора повного типу",
+        "zh-cn": "添加全类型探测器功能"
+      },
       "3.2.15": {
         "en": "Reports to the system health of admin 8.4: incompatible Zigbee2MQTT settings, pending restart, endless pairing, routers missing from the coordinator, unsupported devices and unfinished interviews\nDependencies have been updated",
         "de": "Meldet den Systemzustand von Admin 8.4: inkompatible Zigbee2MQTT-Einstellungen, Neustart, endloses Pairing, Router fehlen im Coordinator, Geräte nicht unterstützt und Interviews\nAbhängigkeiten wurden aktualisiert",
@@ -80,19 +93,6 @@
         "pl": "poprawka adresu URL",
         "uk": "виправлення URL-адреси",
         "zh-cn": "网址修复"
-      },
-      "3.2.8": {
-        "en": "fix also fpor dummy mqtt if ws selected",
-        "de": "Fix auch für Dummy-MQT, falls gewählt",
-        "ru": "исправить также фиктивный matt, если мы выбрали",
-        "pt": "fixe também para dummy matt se eu escolher",
-        "nl": "ook opgelost voor dummy-mqt, indien geselecteerd",
-        "fr": "fix aussi pour le faux MQT si sélectionné",
-        "it": "fix anche per dummy mtt se scelto",
-        "es": "corregir también para MQT ficticio si lo elegí",
-        "pl": "napraw również fpor dummy mqtt, jeśli wybrano ws",
-        "uk": "Виправте також фпор фіктивний mqtt, якщо вибрано WS",
-        "zh-cn": "如果我们选择了，还修复了虚拟 mqtt 的问题"
       }
     },
     "messages": [
