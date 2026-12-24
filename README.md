@@ -16,6 +16,7 @@
 ## zigbee2mqtt adapter for ioBroker
 
 This adapter allows to control the data points of the devices of a Zigbee2MQTT instance in ioBroker.  
+At runtime, the adapter stores recognized classes in `native.typeDetector` and a normalized summary of Zigbee2MQTT's expose types and features in `native.exposeTypes`. This lets consumers such as [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) classify supported devices while preserving generic expose information for unmatched devices, without adding states.
 
 ## Troubleshooting
 if you see in Log a message with Caught by controller[1]: /opt/iobroker/node_modules/iobroker.zigbee2mqtt/node_modules/sharp/lib/sharp.js
@@ -36,6 +37,9 @@ Enable **Always update received states, even when unchanged** in the instance co
 Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts` does not guarantee a new physical measurement. Sensor reporting intervals and history settings are unaffected.
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (arteck)  add type detector
+
 ### 3.2.15 (2026-12-23)
 * (@GermanBluefox) Reports to the system health of admin 8.4: incompatible Zigbee2MQTT settings, pending restart, endless pairing, routers missing from the coordinator, unsupported devices and unfinished interviews
 * (arteck) Dependencies have been updated
