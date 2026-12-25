@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "zigbee2mqtt",
-    "version": "4.0.0",
+    "version": "4.0.1",
     "news": {
+      "4.0.1": {
+        "en": "fix languages",
+        "de": "fixe Sprachen",
+        "ru": "исправить языки",
+        "pt": "fixar idiomas",
+        "nl": "talen corrigeren",
+        "fr": "langues fixes",
+        "it": "lingue fix",
+        "es": "arreglar idiomas",
+        "pl": "popraw języki",
+        "uk": "виправлення мов",
+        "zh-cn": "修复语言"
+      },
       "4.0.0": {
         "en": "add full type detector functions",
         "de": "Volltextmelder hinzufügen",
@@ -80,19 +93,6 @@
         "pl": "Zależności zostały zaktualizowane\nnaprawa wysokiego obciążenia procesora: pomiń ponowne przetwarzanie niezmienionych mostów/urządzeń i obciążeń mostów/grup (np. spowodowanych przez urządzenie w pętli ponownego/ogłaszania)\nnaprawić pętlę ponownego uruchomienia",
         "uk": "Залежності оновлено\nвиправлення високого навантаження на процесор: пропустіть повторну обробку незмінних мостів/пристроїв та міст/груп корисних навантажень (наприклад, викликаних пристроєм у циклі зворотності/оголошення)\nвиправлення циклу перезавантаження",
         "zh-cn": "依赖关系已更新\n修复 CPU 负载过高的问题：跳过对未更改的网桥/设备和网桥/群组有效负载的重新处理（例如，由设备在重新加入/宣布循环中引起）\n修复重启循环"
-      },
-      "3.2.9": {
-        "en": "url fix",
-        "de": "URL-Fix",
-        "ru": "исправление URL-адреса",
-        "pt": "correção de URL",
-        "nl": "URL-correctie",
-        "fr": "correction d'URL",
-        "it": "correzione URL",
-        "es": "corrección de URL",
-        "pl": "poprawka adresu URL",
-        "uk": "виправлення URL-адреси",
-        "zh-cn": "网址修复"
       }
     },
     "messages": [
